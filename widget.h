@@ -12,6 +12,7 @@ class Widget : public QWidget
 
 protected:
     void paintEvent(QPaintEvent* event) override;
+    void mousePressEvent(QMouseEvent* event) override;
 
 public:
     explicit Widget(QWidget *parent = nullptr);
