@@ -31,6 +31,10 @@ public:
     {
         selected_ = selected;
     }
+    bool isSelected() const
+    {
+        return selected_;
+    }
 
 
 private:

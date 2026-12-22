@@ -24,9 +24,15 @@ void Widget::mousePressEvent(QMouseEvent* event)
         return;
     }
 
-    for (std::size_t i = 0; i < circles_.size(); ++i) {
-        circles_.at(i).setSelected(false);
+    const bool extendSelection =
+        event->modifiers().testFlag(Qt::ControlModifier);
+
+    if (!extendSelection) {
+        for (std::size_t i = 0; i < circles_.size(); ++i) {
+            circles_.at(i).setSelected(false);
+        }
     }
+
 
     const QPointF click = event->position();
 
@@ -34,7 +40,7 @@ void Widget::mousePressEvent(QMouseEvent* event)
         CCircle& circle = circles_.at(n - 1);
 
         if (circle.contains(click)) {
-            circle.setSelected(true);
+            circle.setSelected(extendSelection ? !circle.isSelected() : true);
             update();
             return;
         }
