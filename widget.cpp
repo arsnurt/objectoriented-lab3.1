@@ -24,6 +24,10 @@ void Widget::mousePressEvent(QMouseEvent* event)
         return;
     }
 
+    for (std::size_t i = 0; i < circles_.size(); ++i) {
+        circles_.at(i).setSelected(false);
+    }
+
     const QPointF click = event->position();
 
     for (std::size_t n = circles_.size(); n > 0; --n) {
