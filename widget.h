@@ -2,10 +2,16 @@
 #define WIDGET_H
 
 #include <QWidget>
+#include "ccircle.h"
+#include "cstorage.h"
 
 class Widget : public QWidget
 {
     Q_OBJECT
+    CStorage<CCircle> circles_;
+
+protected:
+    void paintEvent(QPaintEvent* event) override;
 
 public:
     explicit Widget(QWidget *parent = nullptr);

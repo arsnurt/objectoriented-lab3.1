@@ -3,6 +3,7 @@
 #pragma once
 
 #include <QPointF>
+#include <QPainter>
 
 class CCircle
 {
@@ -11,6 +12,12 @@ public:
         : center_(center)
     {
     }
+
+    void draw(QPainter& painter) const
+    {
+        painter.drawEllipse(center_, kRadius, kRadius);
+    }
+
 
 private:
     QPointF center_;

@@ -11,6 +11,7 @@ qt_add_executable(Lab3_1
     widget.cpp
     widget.h
     ccircle.h
+    cstorage.h
 )
 
 target_link_libraries(Lab3_1
