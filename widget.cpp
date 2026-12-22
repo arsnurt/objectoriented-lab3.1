@@ -73,6 +73,16 @@ void Widget::mousePressEvent(QMouseEvent* event)
 
 void Widget::keyPressEvent(QKeyEvent* event)
 {
+    if (event->key() == Qt::Key_Delete || event->key() == Qt::Key_Backspace) {
+        circles_.removeIf([](const CCircle& circle) {
+            return circle.isSelected();
+        });
+
+        update();
+        event->accept();
+        return;
+    }
+
     if (event->key() != Qt::Key_Space) {
         QWidget::keyPressEvent(event);
         return;

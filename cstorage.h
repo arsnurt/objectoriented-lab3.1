@@ -29,6 +29,20 @@ public:
         return items_.at(index);
     }
 
+    template<class Predicate>
+    void removeIf(Predicate shouldRemove)
+    {
+        std::size_t i = 0;
+        while (i < items_.size()) {
+            if (shouldRemove(items_[i])) {
+                items_.erase(items_.begin() + i);
+            } else {
+                ++i;
+            }
+        }
+    }
+
+
 private:
     std::vector<T> items_;
 };
