@@ -6,6 +6,8 @@
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
 {
+    setFocusPolicy(Qt::StrongFocus);
+    setWindowTitle(QStringLiteral("Lab 3.1 — All hits [Space]"));
 }
 
 Widget::~Widget() = default;
@@ -63,7 +65,26 @@ void Widget::mousePressEvent(QMouseEvent* event)
         }
     }
 
+
     update();
 
 
+}
+
+void Widget::keyPressEvent(QKeyEvent* event)
+{
+    if (event->key() != Qt::Key_Space) {
+        QWidget::keyPressEvent(event);
+        return;
+    }
+
+    if (!event->isAutoRepeat()) {
+        selectAllHits_ = !selectAllHits_;
+
+        setWindowTitle(selectAllHits_
+                           ? QStringLiteral("Lab 3.1 — All hits [Space]")
+                           : QStringLiteral("Lab 3.1 — Topmost hit [Space]"));
+    }
+
+    event->accept();
 }
