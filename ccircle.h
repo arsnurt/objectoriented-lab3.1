@@ -15,6 +15,8 @@ public:
 
     void draw(QPainter& painter) const
     {
+        painter.setPen(selected_ ? Qt::red : Qt::gray);
+
         painter.drawEllipse(center_, kRadius, kRadius);
     }
 
@@ -25,10 +27,15 @@ public:
 
         return dx * dx + dy * dy <= kRadius * kRadius;
     }
+    void setSelected(bool selected)
+    {
+        selected_ = selected;
+    }
 
 
 private:
     QPointF center_;
+    bool selected_ = false;
     static constexpr qreal kRadius = 30.0;
 };
 #endif // CCIRCLE_H

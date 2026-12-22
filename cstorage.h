@@ -24,6 +24,11 @@ public:
         return items_.at(index);
     }
 
+    T& at(std::size_t index)
+    {
+        return items_.at(index);
+    }
+
 private:
     std::vector<T> items_;
 };
