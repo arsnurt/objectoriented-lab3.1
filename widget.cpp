@@ -1,6 +1,7 @@
 #include "widget.h"
 #include <QPainter>
 #include <QMouseEvent>
+#include <vector>
 
 Widget::Widget(QWidget *parent)
     : QWidget(parent)
@@ -36,18 +37,33 @@ void Widget::mousePressEvent(QMouseEvent* event)
 
     const QPointF click = event->position();
 
+    std::vector<std::size_t> hits;
+    bool allSelected = true;
+
     for (std::size_t n = circles_.size(); n > 0; --n) {
-        CCircle& circle = circles_.at(n - 1);
+        const std::size_t index = n - 1;
+        const CCircle& circle = circles_.at(index);
 
         if (circle.contains(click)) {
-            circle.setSelected(extendSelection ? !circle.isSelected() : true);
-            update();
-            return;
+            hits.push_back(index);
+            allSelected = allSelected && circle.isSelected();
+
+            if (!selectAllHits_) {
+                break;
+            }
         }
     }
 
+    if (hits.empty()) {
+        circles_.add(CCircle{click});
+    } else {
+        const bool select = !extendSelection || !allSelected;
+        for (std::size_t index : hits) {
+            circles_.at(index).setSelected(select);
+        }
+    }
 
-    circles_.add(CCircle{click});
     update();
+
 
 }

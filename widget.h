@@ -9,6 +9,7 @@ class Widget : public QWidget
 {
     Q_OBJECT
     CStorage<CCircle> circles_;
+    bool selectAllHits_ = true;
 
 protected:
     void paintEvent(QPaintEvent* event) override;
